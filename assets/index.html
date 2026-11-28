@@ -144,11 +144,9 @@ setInterval(() => {
         
         // إظهار كل العملاء أوتوماتيك لو الجدول فاضي
         let searchInput = custSection.querySelector('input');
-        if (searchInput && searchInput.value === '' && cusRows.length === 0 && !searchInput.dataset.autoLoaded) {
-            searchInput.dataset.autoLoaded = '1';
+      if (searchInput && searchInput.value === '' && cusRows.length === 0 && typeof S !== 'undefined' && S.appointments && S.appointments.length > 0) {
             searchInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
-
         let headH2 = custSection.querySelector('.head h2');
         let visibleRows = Array.from(cusRows).filter(r => r.style.display !== 'none');
         
