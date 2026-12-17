@@ -134,13 +134,7 @@ button[onclick*="theme"], .theme { display: none !important; }
 
 <script>
 setInterval(() => {
-    let mainDiv = document.querySelector('main');
-    if(!document.getElementById('spaLogoFixed')) {
-        let logo = document.createElement('img');
-        logo.id = 'spaLogoFixed';
-        logo.src = 'https://raw.githubusercontent.com/ahmedzaki797979-netizen/fatma-bakr-glow-spa/main/assets/logo.jpg';
-        document.documentElement.appendChild(logo);
-    }
+
 
     if(mainDiv && !document.getElementById('topControlsContainer') && typeof S !== 'undefined') {
         let topDiv = document.createElement('div');
