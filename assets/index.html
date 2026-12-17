@@ -571,10 +571,27 @@ window.wa = function(phone, name) {
 init();
 </script></body></html>
 <div id="proStyleMenu">
+  <div style="font-size:12px;opacity:0.9;margin-bottom:4px;font-weight:700;">🎨 لون أرضية حر:</div>
+  <input type="color" id="customBgPicker" value="#1e1b2e" oninput="applyCustomBg(this.value)" style="width:100%;height:36px;border:none;border-radius:8px;cursor:pointer;background:transparent;padding:0;">
+
+  <div style="font-size:11px;opacity:0.75;margin-top:6px;font-weight:700;">✨ أنماط كاملة (أزرار + خطوط + ألوان):</div>
   <button type="button" onclick="applyProStyle('default')">✨ الافتراضي العصري</button>
-  <button type="button" onclick="applyProStyle('gold')">👑 ذهبي ملكي (خط أميري + حواف حادة)</button>
-  <button type="button" onclick="applyProStyle('neon')">⚡ نيون عصري (خط تجوال + أزرار دائرية)</button>
-  <button type="button" onclick="applyProStyle('emerald')">🌿 زمردي سبا (خط كايرو + أزرار ناعمة)</button>
+  <button type="button" onclick="applyProStyle('gold')">👑 ذهبي ملكي (أميري + حواف حادة)</button>
+  <button type="button" onclick="applyProStyle('neon')">⚡ نيون عصري (تجوال + أزرار دائرية)</button>
+  <button type="button" onclick="applyProStyle('emerald')">🌿 زمردي سبا (كايرو + أزرار ناعمة)</button>
+  <button type="button" onclick="applyProStyle('purple')">💜 بنفسجي ليلكي (كايرو + حواف ناعمة)</button>
+  <button type="button" onclick="applyProStyle('copper')">🥉 نحاسي دافئ (أميري + شبه حادة)</button>
+  <button type="button" onclick="applyProStyle('sapphire')">💎 أزرق ياقوتي (تجوال + أزرار دائرية)</button>
+
+  <div style="font-size:11px;opacity:0.75;margin-top:6px;font-weight:700;">🖌️ خلفيات أرضية جاهزة:</div>
+  <button type="button" onclick="applyCustomBg('#090d16')">🌌 كحلي ليلي عميق</button>
+  <button type="button" onclick="applyCustomBg('#24111a')">🍷 عنابي مخملي داكن</button>
+  <button type="button" onclick="applyCustomBg('#111827')">🖤 رمادي فحمي عصري</button>
+  <button type="button" onclick="applyCustomBg('#071e26')">🌊 أزرق بترولي غامق</button>
+  <button type="button" onclick="applyCustomBg('#161e10')">🫒 أخضر زيتوني ملكي</button>
+  <button type="button" onclick="applyCustomBg('#1f130c')">🍫 بني شوكولاتة داكن</button>
+  <button type="button" onclick="applyCustomBg('#160c26')">🔮 أرجواني ليلي داكن</button>
+  <button type="button" onclick="applyCustomBg('#050505')">⚫ أسود مطفي خالص</button>
 </div>
 <script>
   (function() {
@@ -582,7 +599,7 @@ init();
       @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;800&family=Amiri:wght@700&display=swap');
       :root {
         --bg-main: #0b0a10;
-        --card-bg: #161422;
+        --card-bg: rgba(22, 20, 34, 0.88);
         --btn-bg: #231f36;
         --btn-color: #ffffff;
         --btn-radius: 12px;
@@ -591,30 +608,167 @@ init();
         --accent: #ec258d;
         --font-main: 'Cairo', Tahoma, sans-serif;
       }
-      body { font-family: var(--font-main) !important; background: var(--bg-main) !important; transition: all 0.3s ease; }
-      .card, .stat, .hero, .summary-item, .session-card { background: var(--card-bg) !important; border-radius: var(--btn-radius) !important; transition: all 0.3s ease; }
-      .btn, button:not(.logout) { font-family: var(--font-main) !important; background: var(--btn-bg) !important; color: var(--btn-color) !important; border-radius: var(--btn-radius) !important; border: var(--btn-border) !important; box-shadow: var(--btn-shadow) !important; transition: all 0.25s ease; }
-      .btn.primary { background: var(--accent) !important; color: #fff !important; border: none !important; }
-      body.style-gold { --bg-main: radial-gradient(circle at top, #2c1d09, #090704 75%); --card-bg: rgba(28, 20, 9, 0.9); --btn-bg: linear-gradient(135deg, #d49b27, #8f620d); --btn-color: #120c02; --btn-radius: 4px; --btn-border: 1px solid #f3c65f; --btn-shadow: 0 4px 18px rgba(212, 155, 39, 0.35); --accent: #e5a93c; --font-main: 'Amiri', 'Cairo', serif; }
-      body.style-neon { --bg-main: radial-gradient(circle at top, #180b36, #070510 75%); --card-bg: rgba(21, 14, 43, 0.88); --btn-bg: linear-gradient(135deg, #7c3aed, #db2777); --btn-color: #ffffff; --btn-radius: 999px; --btn-border: 1px solid rgba(255,255,255,0.25); --btn-shadow: 0 6px 20px rgba(219, 39, 119, 0.35); --accent: #ec258d; --font-main: 'Tajawal', sans-serif; }
-      body.style-emerald { --bg-main: radial-gradient(circle at top, #082b22, #040d0a 75%); --card-bg: rgba(11, 31, 26, 0.88); --btn-bg: #134e3e; --btn-color: #ecfdf5; --btn-radius: 16px; --btn-border: 1px solid rgba(52, 211, 153, 0.35); --btn-shadow: 0 4px 14px rgba(16, 185, 129, 0.2); --accent: #10b981; --font-main: 'Cairo', sans-serif; }
-      #proStyleMenu { position: fixed; top: 64px; left: 20px; z-index: 99999; background: #14121d; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 12px; display: none; flex-direction: column; gap: 8px; min-width: 220px; box-shadow: 0 12px 35px rgba(0,0,0,0.6); }
+      html, body, .layout, .main {
+        font-family: var(--font-main) !important;
+        background: var(--bg-main) !important;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .card, .stat, .hero, .summary-item, .session-card {
+        background: var(--card-bg) !important;
+        border-radius: var(--btn-radius) !important;
+        transition: all 0.25s ease;
+      }
+      .btn, button:not(.logout) {
+        font-family: var(--font-main) !important;
+        background: var(--btn-bg) !important;
+        color: var(--btn-color) !important;
+        border-radius: var(--btn-radius) !important;
+        border: var(--btn-border) !important;
+        box-shadow: var(--btn-shadow) !important;
+        transition: all 0.25s ease;
+      }
+      .btn.primary {
+        background: var(--accent) !important;
+        color: #fff !important;
+        border: none !important;
+      }
+
+      /* ذهبي ملكي */
+      body.style-gold {
+        --bg-main: radial-gradient(circle at top, #2c1d09, #090704 75%);
+        --card-bg: rgba(28, 20, 9, 0.9);
+        --btn-bg: linear-gradient(135deg, #d49b27, #8f620d);
+        --btn-color: #120c02;
+        --btn-radius: 4px;
+        --btn-border: 1px solid #f3c65f;
+        --btn-shadow: 0 4px 18px rgba(212, 155, 39, 0.35);
+        --accent: #e5a93c;
+        --font-main: 'Amiri', 'Cairo', serif;
+      }
+
+      /* نيون عصري */
+      body.style-neon {
+        --bg-main: radial-gradient(circle at top, #180b36, #070510 75%);
+        --card-bg: rgba(21, 14, 43, 0.88);
+        --btn-bg: linear-gradient(135deg, #7c3aed, #db2777);
+        --btn-color: #ffffff;
+        --btn-radius: 999px;
+        --btn-border: 1px solid rgba(255,255,255,0.25);
+        --btn-shadow: 0 6px 20px rgba(219, 39, 119, 0.35);
+        --accent: #ec258d;
+        --font-main: 'Tajawal', sans-serif;
+      }
+
+      /* زمردي سبا */
+      body.style-emerald {
+        --bg-main: radial-gradient(circle at top, #082b22, #040d0a 75%);
+        --card-bg: rgba(11, 31, 26, 0.88);
+        --btn-bg: #134e3e;
+        --btn-color: #ecfdf5;
+        --btn-radius: 16px;
+        --btn-border: 1px solid rgba(52, 211, 153, 0.35);
+        --btn-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        --accent: #10b981;
+        --font-main: 'Cairo', sans-serif;
+      }
+
+      /* بنفسجي ليلكي */
+      body.style-purple {
+        --bg-main: radial-gradient(circle at top, #281042, #090512 75%);
+        --card-bg: rgba(25, 13, 40, 0.9);
+        --btn-bg: linear-gradient(135deg, #9333ea, #6b21a8);
+        --btn-color: #faf5ff;
+        --btn-radius: 18px;
+        --btn-border: 1px solid rgba(216, 180, 254, 0.35);
+        --btn-shadow: 0 6px 18px rgba(147, 51, 234, 0.3);
+        --accent: #a855f7;
+        --font-main: 'Cairo', sans-serif;
+      }
+
+      /* نحاسي دافئ */
+      body.style-copper {
+        --bg-main: radial-gradient(circle at top, #33180c, #0a0503 75%);
+        --card-bg: rgba(31, 16, 10, 0.9);
+        --btn-bg: linear-gradient(135deg, #c25934, #7c2d12);
+        --btn-color: #fff7ed;
+        --btn-radius: 6px;
+        --btn-border: 1px solid rgba(253, 186, 116, 0.4);
+        --btn-shadow: 0 4px 16px rgba(194, 89, 52, 0.32);
+        --accent: #ea580c;
+        --font-main: 'Amiri', 'Cairo', serif;
+      }
+
+      /* أزرق ياقوتي */
+      body.style-sapphire {
+        --bg-main: radial-gradient(circle at top, #0c2347, #050a14 75%);
+        --card-bg: rgba(11, 22, 42, 0.9);
+        --btn-bg: linear-gradient(135deg, #2563eb, #0284c7);
+        --btn-color: #eff6ff;
+        --btn-radius: 999px;
+        --btn-border: 1px solid rgba(125, 211, 252, 0.35);
+        --btn-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+        --accent: #3b82f6;
+        --font-main: 'Tajawal', sans-serif;
+      }
+
+      #proStyleMenu {
+        position: fixed;
+        top: 64px;
+        left: 20px;
+        z-index: 99999;
+        background: #14121d;
+        color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 16px;
+        padding: 12px;
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 255px;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+      }
       #proStyleMenu.open { display: flex; }
-      #proStyleMenu button { width: 100%; text-align: right; padding: 10px 14px; cursor: pointer; font-weight: 700; }
+      #proStyleMenu button {
+        width: 100%;
+        text-align: right;
+        padding: 9px 12px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 13px;
+      }
     `;
     const styleEl = document.createElement('style');
     styleEl.id = 'proStyleSheet';
     styleEl.textContent = css;
     document.head.appendChild(styleEl);
 
-    const saved = localStorage.getItem('fatma_spa_pro_style');
-    if (saved && saved !== 'default') {
-      document.body.classList.add('style-' + saved);
+    const savedMode = localStorage.getItem('fatma_spa_pro_style');
+    if (savedMode && savedMode !== 'default') {
+      document.body.classList.add('style-' + savedMode);
+    }
+
+    const savedBg = localStorage.getItem('fatma_spa_custom_bg');
+    if (savedBg) {
+      document.documentElement.style.setProperty('--bg-main', savedBg);
+      const picker = document.getElementById('customBgPicker');
+      if (picker && /^#[0-9a-fA-F]{6}$/.test(savedBg)) picker.value = savedBg;
     }
   })();
 
+  function applyCustomBg(colorHex) {
+    if (!colorHex) return;
+    document.documentElement.style.setProperty('--bg-main', colorHex);
+    localStorage.setItem('fatma_spa_custom_bg', colorHex);
+    const picker = document.getElementById('customBgPicker');
+    if (picker && /^#[0-9a-fA-F]{6}$/.test(colorHex)) picker.value = colorHex;
+  }
+
   function applyProStyle(mode) {
-    document.body.classList.remove('style-gold', 'style-neon', 'style-emerald');
+    document.body.classList.remove('style-gold', 'style-neon', 'style-emerald', 'style-purple', 'style-copper', 'style-sapphire');
+    document.documentElement.style.removeProperty('--bg-main');
+    localStorage.removeItem('fatma_spa_custom_bg');
     if (mode && mode !== 'default') {
       document.body.classList.add('style-' + mode);
     }
@@ -636,4 +790,3 @@ init();
     }
   });
 </script>
-
