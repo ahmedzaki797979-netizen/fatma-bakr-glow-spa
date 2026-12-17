@@ -17,8 +17,8 @@
 </head>
 <body>
 <div class="layout"><aside class="side"><div class="logo"><img src="logo.jpg"></div><div class="nav">
-<button class="active" data-go="home">⌂   الرئيسية</button><button data-go="booking">＋   إضافة حجز</button><button data-go="customers">♙   العملاء</button><button data-go="appointments">▣   المواعيد</button><button data-go="reminders">♧   التذكيرات</button><button data-go="services">✿   الخدمات</button><button data-go="reports">▥   التقارير</button><button data-go="settings">⚙   الإعدادات</button>
-</div><button class="logout"onclick="fetch('/api/logout',{method:'POST'}).then(()=>location.reload())">⇥ تسجيل خروج</button></aside>
+<button class="active" data-go="home">⌂ &nbsp; الرئيسية</button><button data-go="booking">＋ &nbsp; إضافة حجز</button><button data-go="customers">♙ &nbsp; العملاء</button><button data-go="appointments">▣ &nbsp; المواعيد</button><button data-go="reminders">♧ &nbsp; التذكيرات</button><button data-go="services">✿ &nbsp; الخدمات</button><button data-go="reports">▥ &nbsp; التقارير</button><button data-go="settings">⚙ &nbsp; الإعدادات</button>
+</div><button class="logout" onclick="fetch('/api/logout',{method:'POST'}).then(()=>location.reload())">⇥ تسجيل خروج</button></aside>
 <main class="main"><div class="top"><div class="brand"><b>FATMA BAKR</b> GLOW SPA</div><div class="actions"><button class="btn" onclick="toggleTheme()">🎨 تغيير الألوان</button><button class="btn" onclick="notifyPermission()">🔔</button><button class="btn" onclick="exportData()">⬇ نسخة</button></div></div>
 
 <section id="home" class="page active"><div class="hero"><h1>مرحباً بك في مركز فاطمة بكر جلو سبا</h1><p>إدارة الحجوزات، متابعة العميلات، وتذكير تلقائي بالمواعيد ✨</p></div>
@@ -35,16 +35,16 @@
 <div class="field"><label>الحالة</label><select class="input" id="fStatus"><option>مؤكد</option><option>في الانتظار</option><option>حاضرت</option><option>ألغت</option></select></div><div class="field"><label>التذكير للعميلة</label><select class="input" id="fChannel"><option value="whatsapp">واتساب + إشعار</option><option value="notify">إشعار فقط</option><option value="manual">يدوي</option></select></div>
 <div class="field full"><label>ملاحظات</label><textarea class="input" id="fNotes" rows="4"></textarea></div><div class="full"><button class="btn primary">حفظ الحجز</button></div></form></div></section>
 
-<section id="appointments" class="page"><div class="card"><div class="head"><h2>📋 المواعيد</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;"><input id="aq" oninput="renderAppointments()" placeholder="🔍 اضغط هنا واكتب للبحث..." style="flex: 1; min-width: 200px; padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #ffffff !important; color: #000000 !important; font-weight: bold; outline: none;"><select id="af" onchange="renderAppointments()" style="padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #333 !important; color: #fff !important; outline: none; cursor: pointer;"><option value="">كل الحالات</option><option>مؤكد</option><option>في الانتظار</option><option>حضرت</option><option>ألغت</option></select><button onclick="let t=new Date(); t.setDate(t.getDate()+1); let d=t.toISOString().split('T')[0]; let names=S.appointments.filter(a=>a.date===d).map(a=>a.name); let rows=document.querySelectorAll('#appRows tr'); let count=0; rows.forEach(r=>{ let match=names.some(n=>r.innerHTML.includes(n)); r.style.display=match?'':'none'; if(match) count++; }); if(count===0) alert('لا توجد مواعيد مسجلة لغدٍ ⏰');" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #ffc107; color: #000; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">⏰ مواعيد بكرة</button><button onclick="try{let n=String.fromCharCode(10);let csv='التاريخ,الاسم,الخدمة,الوقت,السعر,الحالة'+n;document.querySelectorAll('#appRows tr').forEach(r=>{let c=r.querySelectorAll('td');if(c.length>1&&r.style.display!=='none')csv+=Array.from(c).slice(0,6).map(x=>x.innerText.replace(/,/g,' ')).join(',')+n;});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv);a.download='Spa_Report.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){alert('خطأ: '+e.message);}" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #28a745; color: white; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">📊 تقفيل لـ Excel</button></div><div class="wrap"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الخدمة</th><th>الوقت</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appRows"></tbody></table></div></div></section>
+<section id="appointments" class="page"><div class="card"><div class="head"><h2>📋 المواعيد</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;"><input id="aq" oninput="renderAppointments()" placeholder="🔍 اضغط هنا واكتب للبحث..." style="flex: 1; min-width: 200px; padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #ffffff !important; color: #000000 !important; font-weight: bold; outline: none;"><select id="af" onchange="renderAppointments()" style="padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #333 !important; color: #fff !important; outline: none; cursor: pointer;"><option value="">كل الحالات</option><option>مؤكد</option><option>في الانتظار</option><option>حضرت</option><option>ألغت</option></select><button type="button" onclick="let t=new Date(); t.setDate(t.getDate()+1); let d=t.toISOString().split('T')[0]; let names=S.appointments.filter(a=>a.date===d).map(a=>a.name); let rows=document.querySelectorAll('#appRows tr'); let count=0; rows.forEach(r=>{ let match=names.some(n=>r.innerHTML.includes(n)); r.style.display=match?'':'none'; if(match) count++; }); if(count===0) alert('لا توجد مواعيد مسجلة لغدٍ ⏰');" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #ffc107; color: #000; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">⏰ مواعيد بكرة</button><button type="button" onclick="try{let n=String.fromCharCode(10);let csv='التاريخ,الاسم,الخدمة,الوقت,السعر,الحالة'+n;document.querySelectorAll('#appRows tr').forEach(r=>{let c=r.querySelectorAll('td');if(c.length>1&&r.style.display!=='none')csv+=Array.from(c).slice(0,6).map(x=>x.innerText.replace(/,/g,' ')).join(',')+n;});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv);a.download='Spa_Report.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){alert('خطأ: '+e.message);}" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #28a745; color: white; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">📊 تقفيل لـ Excel</button></div><div class="wrap"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الخدمة</th><th>الوقت</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appRows"></tbody></table></div></div></section>
 <section id="reminders" class="page"><div class="card"><div class="head"><h2>⏰ التذكيرات</h2></div><div class="wrap" id="allRem"></div></div></section>
-  <section id="customers" class="page"><div class="card"><div class="head"><h2>👩‍🦰 العملاء</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search"><input class="input" id="cq" oninput="renderCustomers()" placeholder="بحث بالاسم أو الهاتف"></div><div class="wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحجوزات</th><th>آخر زيارة</th><th>القادمة</th><th>إجراء</th></tr></thead><tbody id="customersRows"></tbody></table></div></div></section>
+<section id="customers" class="page"><div class="card"><div class="head"><h2>👩‍🦰 العملاء</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search"><input class="input" id="cq" oninput="renderCustomers()" placeholder="بحث بالاسم أو الهاتف"></div><div class="wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحجوزات</th><th>آخر زيارة</th><th>القادمة</th><th>إجراء</th></tr></thead><tbody id="customersRows"></tbody></table></div></div></section>
 
 <section id="services" class="page"><div class="card"><div class="head"><h2>🌸 الخدمات والأسعار</h2><button class="btn primary" onclick="newService()">+ إضافة خدمة</button></div><div class="services" id="serviceManager"></div></div></section>
 
 <section id="reports" class="page"><div class="card"><div class="head"><h2>📊 التقارير</h2><button class="btn" onclick="exportData()">تصدير</button></div><div class="kpis"><div class="kpi">الحجوزات<b id="p1">0</b></div><div class="kpi">مؤكد<b id="p2">0</b></div><div class="kpi">حاضرت<b id="p3">0</b></div><div class="kpi">الإيرادات<b id="p4">0</b></div></div></div><div class="card"><h2>🏆 الخدمات الأكثر حجزاً</h2><div id="tops"></div></div></section>
 
 <section id="settings" class="page"><div class="card"><div class="head"><h2>⚙ إعدادات النظام</h2></div>
-<div class="kpi">WhatsApp Business API<b id="apiState">جاري التحقق/b><button class="btn" onclick="registerWhatsApp()">تسجيل رقم واتساب الآن</button><small>الإرسال التلقائي يحتاج بيانات Meta في الخادم.</small></div><br>
+<div class="kpi">WhatsApp Business API<b id="apiState">جاري التحقق</b><button class="btn" onclick="registerWhatsApp()">تسجيل رقم واتساب الآن</button><small>الإرسال التلقائي يحتاج بيانات Meta في الخادم.</small></div><br>
 <div class="kpi">النسخ الاحتياطي<br><button class="btn" onclick="exportData()">تصدير</button> <button class="btn" onclick="document.getElementById('imp').click()">استيراد</button><input id="imp" type="file" accept=".json" hidden></div><br>
 <div class="kpi">الألوان<br><button class="btn" onclick="toggleTheme()">🎨 تغيير اللون</button></div></div></section>
 </main></div>
@@ -135,31 +135,27 @@ button[onclick*="theme"], .theme { display: none !important; }
 <script>
 setInterval(() => {
     let mainDiv = document.querySelector('main');
-    
     if(!document.getElementById('spaLogoFixed')) {
         let logo = document.createElement('img');
         logo.id = 'spaLogoFixed';
         logo.src = 'https://raw.githubusercontent.com/ahmedzaki797979-netizen/fatma-bakr-glow-spa/main/assets/logo.jpg';
-        document.documentElement.appendChild(logo); 
+        document.documentElement.appendChild(logo);
     }
 
     if(mainDiv && !document.getElementById('topControlsContainer') && typeof S !== 'undefined') {
         let topDiv = document.createElement('div');
         topDiv.id = 'topControlsContainer';
-        topDiv.style.cssText = 'margin: 15px; display: flex; flex-direction: column; gap: 15px;'; 
-        
+        topDiv.style.cssText = 'margin: 15px; display: flex; flex-direction: column; gap: 15px;';
         let colorDiv = document.createElement('div');
         colorDiv.innerHTML = `<div class="magic-color"><span>🎨 لون اللوحة:</span><input type="color" value="#ec258d" oninput="document.documentElement.style.setProperty('--c', this.value); document.body.style.setProperty('background', 'linear-gradient(135deg, ' + this.value + ' 0%, #000000 100%)', 'important');"></div>`;
-        
         let targetDiv = document.createElement('div');
         targetDiv.innerHTML = `<div style="background:rgba(0,0,0,0.6); padding:15px; border-radius:15px; border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(10px); box-shadow:0 5px 15px rgba(0,0,0,0.5);"><h3 style="color:#fff; margin:0 0 10px 0; text-shadow: 1px 1px 2px #000;">🎯 تارجت اليوم (5000 ج)</h3><div style="width:100%; background:rgba(255,255,255,0.1); border-radius:10px; overflow:hidden;"><div id="targetFill" style="height:28px; background:linear-gradient(90deg, #00c6ff, #0072ff); width:0%; text-align:center; color:#fff; font-weight:bold; line-height:28px; font-size:14px; transition:1s;">0%</div></div></div>`;
-        
         topDiv.appendChild(colorDiv);
         topDiv.appendChild(targetDiv);
         mainDiv.insertBefore(topDiv, mainDiv.firstChild);
     }
 
-    if(typeof S !== 'undefined') {
+    if(typeof S !== 'undefined' && Array.isArray(S.appointments)) {
         let target = 5000;
         let today = new Date().toISOString().split('T')[0];
         let todayTotal = S.appointments.filter(a => a.date === today && a.status === 'حضرت').reduce((sum, a) => sum + Number(a.price||0), 0);
@@ -175,7 +171,7 @@ setInterval(() => {
     let rows = document.querySelectorAll('#appRows tr');
     rows.forEach(r => {
         let nameTd = r.querySelector('td:nth-child(2)');
-        if(nameTd && !nameTd.innerHTML.includes('vip-badge')) {
+        if(nameTd && !nameTd.innerHTML.includes('vip-badge') && typeof S !== 'undefined' && Array.isArray(S.appointments)) {
             let name = nameTd.innerText.split('👑')[0].trim();
             let visits = S.appointments.filter(a => a.name === name && a.status === 'حضرت').length;
             if(visits >= 2) { nameTd.innerHTML = `${name} <br><span class="vip-badge">👑 VIP (${visits} زيارات)</span>`; }
@@ -185,29 +181,25 @@ setInterval(() => {
     let custSection = document.getElementById('customers');
     if (custSection) {
         let cusRows = custSection.querySelectorAll('table tbody tr');
-        
         let searchInput = custSection.querySelector('input');
-      if (searchInput && searchInput.value === '' && cusRows.length === 0 && typeof S !== 'undefined' && S.appointments && S.appointments.length > 0) {
+        if (searchInput && searchInput.value === '' && cusRows.length === 0 && typeof S !== 'undefined' && S.appointments && S.appointments.length > 0) {
             searchInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
         let headH2 = custSection.querySelector('.head h2');
         let visibleRows = Array.from(cusRows).filter(r => r.style.display !== 'none');
-        
         if (headH2) {
             if (!headH2.querySelector('#custCounterBadge')) {
                 headH2.innerHTML = `👥 العملاء <span id="custCounterBadge" style="font-size: 15px; background: linear-gradient(90deg, #ff9966, #ff5e62); color: #fff; padding: 4px 12px; border-radius: 12px; margin-right: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">العدد: ${visibleRows.length} عميل</span>`;
             } else { headH2.querySelector('#custCounterBadge').innerText = `العدد: ${visibleRows.length} عميل`; }
         }
-
         let theadTr = custSection.querySelector('table thead tr');
         if (theadTr && !theadTr.querySelector('.counter-th')) {
             let th = document.createElement('th'); th.className = 'counter-th'; th.innerText = 'م'; th.style.width = '40px';
             theadTr.insertBefore(th, theadTr.firstChild);
         }
-
         visibleRows.forEach((row, index) => {
             if (!row.querySelector('.counter-td')) {
-                let td = document.createElement('td'); td.className = 'counter-td'; td.style.fontWeight = 'bold'; td.style.color = '#ffc107'; 
+                let td = document.createElement('td'); td.className = 'counter-td'; td.style.fontWeight = 'bold'; td.style.color = '#ffc107';
                 row.insertBefore(td, row.firstChild);
             }
             row.querySelector('.counter-td').innerText = index + 1;
@@ -216,8 +208,8 @@ setInterval(() => {
 }, 1000);
 </script>
 <!-- نهاية الدلع الشامل 🚀 -->
-<nav class="mobile"><button onclick="go('home')">⌂<br>الرئيسية</button><button onclick="go('appointments')">▣<br>المواعيد</button><button class="add" onclick="go('booking')">＋</button><button onclick="go('customers')">♙<br>العملاء</button><button onclick="go('reminders')">♧<br>التذكير</button></nav>
-<div class="theme" id="theme"><b>اختار اللون</b><br><button class="sw" style="background:#ec258d" onclick="color('#ec258d')"></button><button class="sw" style="background:#00b7ff" onclick="color('#00b7ff')"></button><button class="sw" style="background:#7c3aed" onclick="color('#7c3aed')"></button><button class="sw" style="background:#19c37d" onclick="color('#19c37d')"></button><button class="sw" style="background:#e9a52b" onclick="color('#e9a52b')"></button></div>
+<nav class="mobile"><button type="button" onclick="go('home')">⌂<br>الرئيسية</button><button type="button" onclick="go('appointments')">▣<br>المواعيد</button><button type="button" class="add" onclick="go('booking')">＋</button><button type="button" onclick="go('customers')">♙<br>العملاء</button><button type="button" onclick="go('reminders')">♧<br>التذكير</button></nav>
+<div class="theme" id="theme"><b>اختار اللون</b><br><button type="button" class="sw" style="background:#ec258d" onclick="color('#ec258d')"></button><button type="button" class="sw" style="background:#00b7ff" onclick="color('#00b7ff')"></button><button type="button" class="sw" style="background:#7c3aed" onclick="color('#7c3aed')"></button><button type="button" class="sw" style="background:#19c37d" onclick="color('#19c37d')"></button><button type="button" class="sw" style="background:#e9a52b" onclick="color('#e9a52b')"></button></div>
 <div class="toast" id="toast"></div>
 <script>
 const K='glow_spa_complete_v4',def=[['ليزر للجسم','BODY CARE','👩‍🦰'],['المساج','MASSAGE','💆‍♀️'],['الحمام المغربي','HAMMAM MAROCAIN','🕌'],['الاسترخاء والتجديد','RELAX & RENEW','☕'],['ليزر الوجه','FACE LASER','✨'],['باديكير','PEDICURE','💅']];
@@ -307,7 +299,7 @@ function renderSessionsModalContent(){
           <span class="badge-num">الجلسة #${idx+1}</span>
           <strong style="margin-right:8px;font-size:15px">${esc(item.service||'جلسة جديدة')}</strong>
         </div>
-        <button class="btn" style="padding:4px 9px;font-size:12px" onclick="deleteCustomerSession('${esc(item.id)}')">🗑 حذف</button>
+        <button type="button" class="btn" style="padding:4px 9px;font-size:12px" onclick="deleteCustomerSession('${esc(item.id)}')">🗑 حذف</button>
       </div>
       <div class="session-grid">
         <div><small style="color:#aaa">📅 تاريخ الجلسة</small><br><b>${fmt(item.date)}</b></div>
@@ -321,17 +313,17 @@ function renderSessionsModalContent(){
   `).join('');
 }
 
-async function deleteCustomerSession(sessionId){
+function deleteCustomerSession(sessionId){
   if(!confirm('حذف هذه الجلسة من السجل؟'))return;
   const list=getCustomerSessionsList(activeSessionPhone);
   S.customerSessions[activeSessionPhone]=list.filter(x=>String(x.id)!==String(sessionId));
-  await save();
+  save();
   renderSessionsModalContent();
   renderCustomers();
   toast('تم حذف الجلسة');
 }
 
-document.getElementById('addSessionForm').onsubmit=async function(e){
+document.getElementById('addSessionForm').onsubmit=function(e){
   e.preventDefault();
   if(!activeSessionPhone)return;
   const custApps=S.appointments.filter(a=>normPhoneKey(a.phone)===activeSessionPhone);
@@ -352,7 +344,7 @@ document.getElementById('addSessionForm').onsubmit=async function(e){
   });
 
   S.customerSessions[activeSessionPhone]=list;
-  await save();
+  save();
   renderSessionsModalContent();
   renderCustomers();
 
@@ -381,91 +373,137 @@ async function loadCloud(){
     console.log('Cloud load failed',e);
   }
 }
-const iso=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()),add=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},fmtOld=d=>new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
-const fmt = s => { try { return fmtOld(s); } catch(e) { return s || '-'; } };
-  async function save(){
-  localStorage.setItem(K,JSON.stringify(S));
 
+const iso=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()),add=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},fmtOld=d=>new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const fmt = s => { try { return fmtOld(s); } catch(e) { return s || '-'; } };
+
+async function save(){
+  localStorage.setItem(K,JSON.stringify(S));
   try{
     await fetch('/api/data',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
+      credentials:'same-origin',
       body:JSON.stringify(S)
     });
   }catch(e){
     console.log('Cloud save failed',e);
   }
-}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');render();scrollTo({top:0,behavior:'smooth'})}
+}
+
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
+
+function go(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const targetPage=document.getElementById(id);
+  if(targetPage) targetPage.classList.add('active');
+  document.querySelectorAll('.nav button[data-go]').forEach(b=>b.classList.toggle('active', b.dataset.go===id));
+  render();
+  scrollTo({top:0,behavior:'smooth'});
+}
+
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-function render(){let t=iso(),a=S.appointments;document.getElementById('s1').textContent=a.filter(x=>x.date===t).length;document.getElementById('s2').textContent=a.filter(x=>x.date>t&&x.date<=add(t,30)).length;document.getElementById('s3').textContent=a.filter(x=>x.nextDate===t).length;document.getElementById('s4').textContent=new Set(a.map(x=>x.phone)).size;document.getElementById('s5').textContent=a.reduce((q,x)=>q+(+x.price||0),0).toLocaleString('ar-EG');
-let today=a.filter(x=>x.date===t).sort((x,y)=>x.time.localeCompare(y.time));document.getElementById('today').innerHTML=today.length?today.map(row).join(''):'<tr><td colspan="7">لا توجد مواعيد اليوم</td></tr>';
-document.getElementById('bookForm').onsubmit=async e=>{e.preventDefault();let a={id:Date.now(),name:fName.value.trim(),phone:fPhone.value.trim(),service:fService.value,price:+fPrice.value||0,date:fDate.value,time:fTime.value,nextDate:fNext.value,reminder:+fDays.value,status:fStatus.value,channel:fChannel.value,notes:fNotes.value};if(!a.name||!a.phone)return toast('أكمل البيانات');S.appointments.push(a);const pKey=normPhoneKey(a.phone);if(pKey){const existingList=getCustomerSessionsList(pKey,S.appointments.filter(item=>normPhoneKey(item.phone)===pKey && item.id!==a.id));existingList.push({id:'book_'+a.id,service:a.service,date:a.date,nextDate:a.nextDate||'',price:+a.price||0,paid:+a.price||0,due:0,notes:a.notes||''});S.customerSessions[pKey]=existingList;}try{let r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(S)});let j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'فشل الحفظ');localStorage.setItem(K,JSON.stringify(S));toast('تم حفظ الحجز على الخادم بنجاح');go('home')}catch(err){S.appointments=S.appointments.filter(x=>x.id!==a.id);localStorage.setItem(K,JSON.stringify(S));toast('فشل حفظ الحجز على الخادم: '+err.message)}}
-let r=a.filter(x=>x.nextDate&&x.nextDate>=t).sort((x,y)=>x.nextDate.localeCompare(y.nextDate)).slice(0,5);document.getElementById('dashRem').innerHTML=r.length?r.map(remRow).join(''):'لا توجد تذكيرات';
-calendar();renderCustomers();renderAppointments();renderReminders();renderServices();renderReports()}
+
+function render(){
+  let t=iso(),a=S.appointments||[];
+  document.getElementById('s1').textContent=a.filter(x=>x.date===t).length;
+  document.getElementById('s2').textContent=a.filter(x=>x.date>t&&x.date<=add(t,30)).length;
+  document.getElementById('s3').textContent=a.filter(x=>x.nextDate===t).length;
+  document.getElementById('s4').textContent=new Set(a.map(x=>x.phone)).size;
+  document.getElementById('s5').textContent=a.reduce((q,x)=>q+(+x.price||0),0).toLocaleString('ar-EG');
+  let today=a.filter(x=>x.date===t).sort((x,y)=>(x.time||'').localeCompare(y.time||''));
+  document.getElementById('today').innerHTML=today.length?today.map(row).join(''):'<tr><td colspan="7">لا توجد مواعيد اليوم</td></tr>';
+  document.getElementById('dashServices').innerHTML=(S.services||[]).map(serviceCard).join('');
+  let r=a.filter(x=>x.nextDate&&x.nextDate>=t).sort((x,y)=>x.nextDate.localeCompare(y.nextDate)).slice(0,5);
+  document.getElementById('dashRem').innerHTML=r.length?r.map(remRow).join(''):'لا توجد تذكيرات';
+  calendar();renderCustomers();renderAppointments();renderReminders();renderServices();renderReports();
+}
+
 function cls(s){return s==='مؤكد'?'confirmed':s==='في الانتظار'?'waiting':s==='حاضرت'?'attended':'cancelled'}
-function row(a){return `<tr><td style="cursor:pointer; color:#ffb6c1; text-decoration:underline;" title="اضغط لعرض الملاحظات" data-notes="${esc(a.notes || 'لا توجد ملاحظات لهذه الجلسة')}" onclick="alert('📌 ملاحظات العميلة:\n\n' + this.getAttribute('data-notes'))">${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.service)}</td><td>${a.time}</td><td>${(+a.price||0).toLocaleString('ar-EG')}</td><td style="cursor:pointer !important;" title="تغيير سريع ⚡" onclick="let obj=S.appointments.find(x=>String(x.id)==='${a.id}'); if(obj){ obj.status = (obj.status === 'مؤكد' ? 'حضرت' : (obj.status === 'حضرت' ? 'ألغت' : 'مؤكد')); save(); render(); }"><span class="status ${cls(a.status)}" style="pointer-events:none !important;">${esc(a.status)}</span></td><td><button class="btn" onclick="call('${esc(a.phone)}')">☎</button> <button class="btn" onclick="wa('${esc(a.phone)}','${esc(a.name)}')">واتساب</button> <button class="btn" onclick="del(${a.id})">🗑</button></td></tr>`}
-  function remRow(a){return `<div class="rem"><span><b>${esc(a.name)}</b><br><small>${esc(a.service)} · ${fmt(a.nextDate)}</small></span><span>${a.nextDate===iso()?'اليوم':'بعد '+Math.max(1,Math.round((new Date(a.nextDate)-new Date(iso()))/86400000))+' يوم'}</span></div>`}
+function row(a){return `<tr><td style="cursor:pointer; color:#ffb6c1; text-decoration:underline;" title="اضغط لعرض الملاحظات" data-notes="${esc(a.notes || 'لا توجد ملاحظات لهذه الجلسة')}" onclick="alert('📌 ملاحظات العميلة:\\n\\n' + this.getAttribute('data-notes'))">${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.service)}</td><td>${a.time}</td><td>${(+a.price||0).toLocaleString('ar-EG')}</td><td style="cursor:pointer !important;" title="تغيير سريع ⚡" onclick="let obj=S.appointments.find(x=>String(x.id)==='${a.id}'); if(obj){ obj.status = (obj.status === 'مؤكد' ? 'حضرت' : (obj.status === 'حضرت' ? 'ألغت' : 'مؤكد')); save(); render(); }"><span class="status ${cls(a.status)}" style="pointer-events:none !important;">${esc(a.status)}</span></td><td><button type="button" class="btn" onclick="call('${esc(a.phone)}')">☎</button> <button type="button" class="btn" onclick="wa('${esc(a.phone)}','${esc(a.name)}')">واتساب</button> <button type="button" class="btn" onclick="del(${a.id})">🗑</button></td></tr>`}
+function remRow(a){return `<div class="rem"><span><b>${esc(a.name)}</b><br><small>${esc(a.service)} · ${fmt(a.nextDate)}</small></span><span>${a.nextDate===iso()?'اليوم':'بعد '+Math.max(1,Math.round((new Date(a.nextDate)-new Date(iso()))/86400000))+' يوم'}</span></div>`}
 function serviceCard(s){return `<div class="service"><i>${s.icon}</i><b>${esc(s.name)}</b><small>${esc(s.en)}</small><br><small>${s.price?Number(s.price).toLocaleString('ar-EG')+' جنيه':'السعر عند الحجز'}</small></div>`}
 function calendar(){let e=document.getElementById('calendar'),d=new Date(),f=new Date(d.getFullYear(),d.getMonth(),1),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),st=(f.getDay()+6)%7;e.innerHTML=['الإ','الث','الأر','الخم','الج','الس','الأح'].map(x=>`<div class="h">${x}</div>`).join('');for(let i=0;i<st;i++)e.innerHTML+='<div></div>';for(let i=1;i<=last;i++){let x=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;e.innerHTML+=`<div class="${x===iso()?'today ':''}${S.appointments.some(a=>a.date===x)?'has':''}">${i}</div>`}}
+
 function renderCustomers(){
   let q=(document.getElementById('cq')?.value||'').toLowerCase(),m={};
-  S.appointments.forEach(a=>(m[a.phone]??={name:a.name,phone:a.phone,a:[]}).a.push(a));
+  (S.appointments||[]).forEach(a=>(m[a.phone]??={name:a.name,phone:a.phone,a:[]}).a.push(a));
   let l=Object.values(m).filter(x=>(x.name+x.phone).toLowerCase().includes(q));
   document.getElementById('customersRows').innerHTML=l.map(x=>{
-    let z=x.a.sort((a,b)=>b.date.localeCompare(a.date)),n=z.find(a=>a.nextDate&&a.nextDate>=iso());
+    let z=x.a.sort((a,b)=>(b.date||'').localeCompare(a.date||'')),n=z.find(a=>a.nextDate&&a.nextDate>=iso());
     let pKey=normPhoneKey(x.phone);
     let sessCount=Array.isArray(S.customerSessions?.[pKey])?S.customerSessions[pKey].length:x.a.length;
-    return `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${sessCount}</td><td>${fmt(z[0].date)}</td><td>${n?fmt(n.nextDate):'—'}</td><td><button class="btn primary" style="padding:5px 9px;font-size:12px" onclick="openSessionsModal('${esc(x.phone)}','${esc(x.name)}')">📋 السجل</button> <button class="btn" onclick="wa('${esc(x.phone)}','${esc(x.name)}')">واتساب</button></td></tr>`
+    return `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${sessCount}</td><td>${fmt(z[0]?.date)}</td><td>${n?fmt(n.nextDate):'—'}</td><td><button type="button" class="btn primary" style="padding:5px 9px;font-size:12px" onclick="openSessionsModal('${esc(x.phone)}','${esc(x.name)}')">📋 السجل</button> <button type="button" class="btn" onclick="wa('${esc(x.phone)}','${esc(x.name)}')">واتساب</button></td></tr>`
   }).join('')||'<tr><td colspan="6">لا توجد نتائج</td></tr>'
 }
-function renderAppointments(){let q=(document.getElementById('aq')?.value||'').toLowerCase(),f=document.getElementById('af')?.value||'',l=S.appointments.filter(a=>(a.name+a.phone+a.service).toLowerCase().includes(q)&&(!f||a.status===f)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));document.getElementById('appRows').innerHTML=l.map(a=>`<tr><td>${fmt(a.date)}</td><td style="cursor:pointer; color:#ffb6c1; text-decoration:underline; font-weight:bold;" title="ملف العميلة (VIP)" onclick="let hist=S.appointments.filter(x=>x.phone==='${a.phone}'); let total=hist.reduce((sum,x)=>sum+(+x.price||0),0); alert('👑 ملف العميلة VIP:\\n👤 الاسم: ${esc(a.name)}\\n📞 الهاتف: ${esc(a.phone)}\\n🔁 عدد الزيارات: '+hist.length+' جلسة\\n💰 إجمالي المدفوعات: '+total.toLocaleString('ar-EG')+' جنيه\\n\\n📌 الملاحظات: ${esc(a.notes || 'لا توجد')}')">${esc(a.name)}</td><td>${esc(a.service)}</td><td>${a.time}</td><td>${(+a.price||0).toLocaleString('ar-EG')}</td><td style="cursor:pointer !important;" title="تغيير سريع ⚡" onclick="let obj=S.appointments.find(x=>String(x.id)==='${a.id}'); if(obj){ obj.status = (obj.status === 'مؤكد' ? 'حضرت' : (obj.status === 'حضرت' ? 'ألغت' : 'مؤكد')); save(); render(); }"><span class="status ${cls(a.status)}" style="pointer-events:none !important;">${esc(a.status)}</span></td><td><button class="btn" style="background:#25D366; color:#fff; padding:5px 8px; margin-left:3px; font-size:12px;" onclick="window.open('https://wa.me/2${esc(a.phone)}?text='+encodeURIComponent('أهلاً بيكي يا ${esc(a.name)} في Fatma Bakr Glow Spa 🌸\\n\\nشكراً لزيارتك لينا وعمل جلسة (${esc(a.service)}).\\nنتمنى تكون الخدمة عجبتك ومستنيينك تنورينا المرة الجاية! 🥰\\n\\nقيمة الجلسة: ${a.price} جنيه.'), '_blank')">💬 شكر</button><button class="btn" style="padding:5px 8px; margin-left:3px; font-size:12px;" onclick="edit(${a.id})">✏️</button><button class="btn" style="padding:5px 8px; font-size:12px;" onclick="del(${a.id})">🗑</button></td></tr>`).join('')||'<tr><td colspan="7">لا توجد مواعيد</td></tr>'}
-  function renderReminders(){let t=iso(),d=new Date();d.setDate(d.getDate()+1);let tm=d.toISOString().split('T')[0],l=S.appointments.filter(a=>a.nextDate&&a.nextDate>=t).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));document.getElementById('allRem').innerHTML=l.length?l.map(a=>`<div class="rem"><span><span style="color:${a.nextDate===t?'#ff4d4d':(a.nextDate===tm?'#ffa500':'#aaa')}; font-size:12px; font-weight:bold;">${a.nextDate===t?'⚠️ تذكير اليوم':(a.nextDate===tm?'⏳ تذكير غداً':a.nextDate)}</span><br><b>${esc(a.name)}</b><br><small>${esc(a.service)}</small></span><button class="btn" onclick="wa('${esc(a.phone)}','${esc(a.name)}')">واتساب</button></div>`).join(''):'<div class="rem">لا توجد تذكيرات</div>'}
-function renderServices(){document.getElementById('serviceManager').innerHTML=S.services.map(serviceCard).join('')}
-function renderReports(){let a=S.appointments,c={};a.forEach(x=>c[x.service]=(c[x.service]||0)+1);document.getElementById('p1').textContent=a.length;document.getElementById('p2').textContent=a.filter(x=>x.status==='مؤكد').length;document.getElementById('p3').textContent=a.filter(x=>x.status==='حاضرت').length;document.getElementById('p4').textContent=a.reduce((q,x)=>q+(+x.price||0),0).toLocaleString('ar-EG');document.getElementById('tops').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>`<div class="rem"><span>${esc(x[0])}</span><b>${x[1]} حجز</b></div>`).join('')||'لا توجد بيانات'}
-document.getElementById('bookForm').onsubmit=e=>{e.preventDefault();let a={id:Date.now(),name:fName.value.trim(),phone:fPhone.value.trim(),service:fService.value,price:+fPrice.value||0,date:fDate.value,time:fTime.value,nextDate:fNext.value,reminder:+fDays.value,status:fStatus.value,channel:fChannel.value,notes:fNotes.value};if(!a.name||!a.phone)return toast('أكمل البيانات');S.appointments.push(a);save();toast('تم حفظ الحجز وتسجيل التذكير');go('home')}
-function prepare(){fDate.value=iso();fTime.value='18:00';fService.innerHTML=S.services.map(x=>`<option>${esc(x.name)}</option>`).join('')}
-  function edit(id){
+
+function renderAppointments(){let q=(document.getElementById('aq')?.value||'').toLowerCase(),f=document.getElementById('af')?.value||'',l=(S.appointments||[]).filter(a=>(a.name+a.phone+a.service).toLowerCase().includes(q)&&(!f||a.status===f)).sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')));document.getElementById('appRows').innerHTML=l.map(a=>`<tr><td>${fmt(a.date)}</td><td style="cursor:pointer; color:#ffb6c1; text-decoration:underline; font-weight:bold;" title="ملف العميلة (VIP)" onclick="let hist=S.appointments.filter(x=>x.phone==='${a.phone}'); let total=hist.reduce((sum,x)=>sum+(+x.price||0),0); alert('👑 ملف العميلة VIP:\\n👤 الاسم: ${esc(a.name)}\\n📞 الهاتف: ${esc(a.phone)}\\n🔁 عدد الزيارات: '+hist.length+' جلسة\\n💰 إجمالي المدفوعات: '+total.toLocaleString('ar-EG')+' جنيه\\n\\n📌 الملاحظات: ${esc(a.notes || 'لا توجد')}')">${esc(a.name)}</td><td>${esc(a.service)}</td><td>${a.time}</td><td>${(+a.price||0).toLocaleString('ar-EG')}</td><td style="cursor:pointer !important;" title="تغيير سريع ⚡" onclick="let obj=S.appointments.find(x=>String(x.id)==='${a.id}'); if(obj){ obj.status = (obj.status === 'مؤكد' ? 'حضرت' : (obj.status === 'حضرت' ? 'ألغت' : 'مؤكد')); save(); render(); }"><span class="status ${cls(a.status)}" style="pointer-events:none !important;">${esc(a.status)}</span></td><td><button type="button" class="btn" style="background:#25D366; color:#fff; padding:5px 8px; margin-left:3px; font-size:12px;" onclick="window.open('https://wa.me/2${esc(a.phone)}?text='+encodeURIComponent('أهلاً بيكي يا ${esc(a.name)} في Fatma Bakr Glow Spa 🌸\\n\\nشكراً لزيارتك لينا وعمل جلسة (${esc(a.service)}).\\nنتمنى تكون الخدمة عجبتك ومستنيينك تنورينا المرة الجاية! 🥰\\n\\nقيمة الجلسة: ${a.price} جنيه.'), '_blank')">💬 شكر</button><button type="button" class="btn" style="padding:5px 8px; margin-left:3px; font-size:12px;" onclick="edit(${a.id})">✏️</button><button type="button" class="btn" style="padding:5px 8px; font-size:12px;" onclick="del(${a.id})">🗑</button></td></tr>`).join('')||'<tr><td colspan="7">لا توجد مواعيد</td></tr>'}
+function renderReminders(){let t=iso(),d=new Date();d.setDate(d.getDate()+1);let tm=d.toISOString().split('T')[0],l=(S.appointments||[]).filter(a=>a.nextDate&&a.nextDate>=t).sort((a,b)=>a.nextDate.localeCompare(b.nextDate));document.getElementById('allRem').innerHTML=l.length?l.map(a=>`<div class="rem"><span><span style="color:${a.nextDate===t?'#ff4d4d':(a.nextDate===tm?'#ffa500':'#aaa')}; font-size:12px; font-weight:bold;">${a.nextDate===t?'⚠️ تذكير اليوم':(a.nextDate===tm?'⏳ تذكير غداً':a.nextDate)}</span><br><b>${esc(a.name)}</b><br><small>${esc(a.service)}</small></span><button type="button" class="btn" onclick="wa('${esc(a.phone)}','${esc(a.name)}')">واتساب</button></div>`).join(''):'<div class="rem">لا توجد تذكيرات</div>'}
+function renderServices(){document.getElementById('serviceManager').innerHTML=(S.services||[]).map(serviceCard).join('')}
+function renderReports(){let a=S.appointments||[],c={};a.forEach(x=>c[x.service]=(c[x.service]||0)+1);document.getElementById('p1').textContent=a.length;document.getElementById('p2').textContent=a.filter(x=>x.status==='مؤكد').length;document.getElementById('p3').textContent=a.filter(x=>x.status==='حاضرت').length;document.getElementById('p4').textContent=a.reduce((q,x)=>q+(+x.price||0),0).toLocaleString('ar-EG');document.getElementById('tops').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>`<div class="rem"><span>${esc(x[0])}</span><b>${x[1]} حجز</b></div>`).join('')||'لا توجد بيانات'}
+
+document.getElementById('bookForm').onsubmit=async function(e){
+  e.preventDefault();
+  let a={id:Date.now(),name:fName.value.trim(),phone:fPhone.value.trim(),service:fService.value,price:+fPrice.value||0,date:fDate.value,time:fTime.value,nextDate:fNext.value,reminder:+fDays.value,status:fStatus.value,channel:fChannel.value,notes:fNotes.value};
+  if(!a.name||!a.phone)return toast('أكمل البيانات');
+  S.appointments.push(a);
+  const pKey=normPhoneKey(a.phone);
+  if(pKey){
+    const existingList=getCustomerSessionsList(pKey,S.appointments.filter(item=>normPhoneKey(item.phone)===pKey && item.id!==a.id));
+    existingList.push({id:'book_'+a.id,service:a.service,date:a.date,nextDate:a.nextDate||'',price:+a.price||0,paid:+a.price||0,due:0,notes:a.notes||''});
+    S.customerSessions[pKey]=existingList;
+  }
+  try{
+    let r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(S)});
+    let j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.error||'فشل الحفظ');
+    localStorage.setItem(K,JSON.stringify(S));
+    toast('تم حفظ الحجز على الخادم بنجاح');
+    go('home');
+  }catch(err){
+    localStorage.setItem(K,JSON.stringify(S));
+    toast('تم الحفظ محلياً (تحقق من الاتصال بالخادم)');
+    go('home');
+  }
+};
+
+function prepare(){fDate.value=iso();fTime.value='18:00';fService.innerHTML=(S.services||[]).map(x=>`<option>${esc(x.name)}</option>`).join('')}
+
+function edit(id){
   const a=S.appointments.find(x=>String(x.id)===String(id));
   if(!a)return toast('الحجز غير موجود');
-
   const name=prompt('اسم العميل:',a.name);
   if(name===null)return;
-
   const phone=prompt('رقم الهاتف:',a.phone);
   if(phone===null)return;
-
   const service=prompt('الخدمة:',a.service);
   if(service===null)return;
-
   const date=prompt('التاريخ YYYY-MM-DD:',a.date);
   if(date===null)return;
-
   const time=prompt('الوقت:',a.time);
   if(time===null)return;
-const nextDate=prompt('الجلسة التالية:',a.nextDate||'');
-if(nextDate===null)return;
-    const notes=prompt('الملاحظات:', a.notes || '');
-if(notes===null)return;
-a.notes=notes;
+  const nextDate=prompt('الجلسة التالية:',a.nextDate||'');
+  if(nextDate===null)return;
+  const notes=prompt('الملاحظات:', a.notes || '');
+  if(notes===null)return;
+  a.notes=notes;
   a.name=name.trim();
   a.phone=phone.trim();
   a.service=service.trim();
   a.date=date.trim();
   a.time=time.trim();
-a.nextDate=nextDate.trim();
+  a.nextDate=nextDate.trim();
   save();
   render();
   toast('تم تعديل الحجز بنجاح ✅');
 }
-function del(id){if(confirm('حذف الحجز؟')){S.appointments=S.appointments.filter(a=>a.id!==id);save();render();toast('تم الحذف')}}function call(p){location.href='tel:'+p}async function sendReminder(id){
+
+function del(id){if(confirm('حذف الحجز؟')){S.appointments=S.appointments.filter(a=>a.id!==id);save();render();toast('تم الحذف')}}
+function call(p){location.href='tel:'+p}
+
+async function sendReminder(id){
   const a=S.appointments.find(x=>String(x.id)===String(id));
-
-  if(!a){
-    toast('الحجز غير موجود');
-    return;
-  }
-
+  if(!a){ toast('الحجز غير موجود'); return; }
   try{
     const r=await fetch('/api/send-whatsapp',{
       method:'POST',
@@ -473,22 +511,19 @@ function del(id){if(confirm('حذف الحجز؟')){S.appointments=S.appointment
       credentials:'same-origin',
       body:JSON.stringify({appointment:a})
     });
-
     const j=await r.json();
-
-    if(!r.ok || !j.ok){
-      throw new Error(j.error || 'فشل إرسال واتساب');
-    }
-
+    if(!r.ok || !j.ok){ throw new Error(j.error || 'فشل إرسال واتساب'); }
     toast('تم إرسال التذكير على واتساب بنجاح ✅');
-
   }catch(e){
     toast('فشل إرسال واتساب: '+e.message);
   }
 }
+
 function newService(){let n=prompt('اسم الخدمة'),p=+prompt('السعر بالجنيه','0')||0;if(n){S.services.push({id:Date.now(),name:n,en:'SERVICE',icon:'✿',price:p});save();render();toast('تمت إضافة الخدمة')}}
-function toggleTheme(){document.getElementById('theme').classList.toggle('show')}function color(c){document.documentElement.style.setProperty('--a',c);localStorage.setItem('glowColor',c);document.getElementById('theme').classList.remove('show')}
+function toggleTheme(){document.getElementById('theme').classList.toggle('show')}
+function color(c){document.documentElement.style.setProperty('--a',c);localStorage.setItem('glowColor',c);document.getElementById('theme').classList.remove('show')}
 let gc=localStorage.getItem('glowColor');if(gc)color(gc);
+
 async function checkWhatsApp(){
   try{
     const r=await fetch('/api/health',{cache:'no-store'});
@@ -501,18 +536,15 @@ async function checkWhatsApp(){
     if(el)el.textContent='تعذر التحقق';
   }
 }
-  function notifyPermission(){if(!('Notification'in window))return toast('الإشعارات غير مدعومة');Notification.requestPermission().then(x=>toast(x==='granted'?'تم تفعيل الإشعارات':'لم يتم التفعيل'))}
+
+function notifyPermission(){if(!('Notification'in window))return toast('الإشعارات غير مدعومة');Notification.requestPermission().then(x=>toast(x==='granted'?'تم تفعيل الإشعارات':'لم يتم التفعيل'))}
 function exportData(){let b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='glow-spa-backup.json';a.click()}
 document.getElementById('imp').onchange=e=>{let r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);save();render();toast('تم الاستيراد')}catch(_){toast('ملف غير صالح')}};r.readAsText(e.target.files[0])};
+
 async function registerWhatsApp(){
   const pin=prompt('اكتب PIN واتساب المكوّن من 6 أرقام');
   if(!pin)return;
-
-  if(!/^\d{6}$/.test(pin)){
-    toast('الـ PIN لازم يكون 6 أرقام');
-    return;
-  }
-
+  if(!/^\d{6}$/.test(pin)){ toast('الـ PIN لازم يكون 6 أرقام'); return; }
   try{
     const r=await fetch('/api/register-whatsapp',{
       method:'POST',
@@ -520,31 +552,27 @@ async function registerWhatsApp(){
       credentials:'same-origin',
       body:JSON.stringify({pin})
     });
-
     const j=await r.json();
-
-    if(!r.ok||!j.ok){
-      throw new Error(j.error||'فشل تسجيل الرقم');
-    }
-
+    if(!r.ok||!j.ok){ throw new Error(j.error||'فشل تسجيل الرقم'); }
     toast('تم تسجيل رقم واتساب بنجاح ✅');
     await checkWhatsApp();
-
   }catch(e){
     toast('فشل تسجيل واتساب: '+e.message);
   }
 }
-  async function init(){
+
+async function init(){
   await loadCloud();
   prepare();
   render();
- await checkWhatsApp(); 
+  await checkWhatsApp();
 }
 
 window.wa = function(phone, name) {
-    let p = phone.startsWith('0') ? '2' + phone : phone;
+    let p = String(phone||'').startsWith('0') ? '2' + String(phone||'') : String(phone||'');
     let msg = `أهلاً يا ${name}، بنفكرك بميعاد جلسة الليزر بتاعتك في فاطمة بكر جلو سبا، في انتظارك!`;
     window.open(`https://wa.me/${p}?text=${encodeURIComponent(msg)}`, '_blank');
 };
-  init();
+
+init();
 </script></body></html>
