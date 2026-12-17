@@ -1,50 +1,23 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ec258d"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>FATMA BAKR GLOW SPA</title>
 <style>
 :root{--a:#ec258d;--b:#8f38ff;--bg:#07070a;--p:#121014;--p2:#18141b;--l:#342936;--m:#aaa3ad;--ok:#16bd61;--gold:#e9a62c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 45% -10%,#38102b,#09080c 43%,#050507 100%);color:#fff;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}.layout{min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 45% -10%,#38102b,#09080c 43%,#050507 100%);color:#fff;font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{min-height:100vh}
 .side{position:fixed;right:0;top:0;bottom:0;width:255px;background:linear-gradient(180deg,#120b11,#080709);border-left:1px solid #533344;padding:14px;z-index:50}.logo{height:168px;border:1px solid #7d405c;border-radius:22px;overflow:hidden;margin-bottom:12px}.logo img{width:100%;height:100%;object-fit:cover}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#eee;text-align:right;border-radius:13px;padding:12px;margin:2px 0}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#57102f,#d9227e)}.logout{position:absolute;bottom:15px;right:14px;left:14px;border:1px solid #82445d;background:#1b0d15;color:#ff8abd;border-radius:12px;padding:11px}
-.main{margin-right:255px;padding:18px 20px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{font-size:27px;font-weight:900}.brand b{color:var(--a)}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid #4a3541;background:#151116;color:#fff;border-radius:11px;padding:9px 13px;min-height:38px}.primary{border:0;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 20px #ec258d33}
-.hero{margin-top:14px;border:1px solid #6d3a50;border-radius:22px;min-height:142px;padding:25px 30px;background:linear-gradient(100deg,#100b11ee,#251021d9),url("logo.jpg") center/cover}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#e9cad9}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.stat{padding:14px;border:1px solid var(--l);border-radius:17px;background:linear-gradient(145deg,#17131a,#0d0c10)}.stat b{display:block;font-size:27px;margin:7px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}.card{background:linear-gradient(145deg,#151117,#0b0a0d);border:1px solid var(--l);border-radius:18px;padding:15px;margin-bottom:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.head h2{margin:0;font-size:19px;color:#ff86bd}.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;min-width:680px;border-collapse:collapse}th,td{padding:10px 7px;border-bottom:1px solid #29242b;text-align:right;font-size:13px}.status{padding:5px 9px;border-radius:99px;font-size:11px;white-space:nowrap;display:inline-block}.confirmed{background:#075c2e;color:#86ffb2}.waiting{background:#64420d;color:#ffd36d}.attended{background:#123f80;color:#9dc8ff}.cancelled{background:#64152b;color:#ff9ab7}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar div{text-align:center;padding:8px 2px;color:#aaa;border-radius:8px;font-size:12px}.calendar .h{color:#ff87bc}.calendar .today{background:var(--a);color:#fff}.calendar .has{outline:1px solid #654257}.rem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 2px;border-bottom:1px solid #29242b}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.service{background:#111015;border:1px solid #46323d;border-radius:15px;padding:16px 7px;text-align:center}.service i{font-style:normal;font-size:29px}.service b{display:block;margin-top:6px}.service small{color:#aaa}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:#c6bdc5}.full{grid-column:1/-1}.input{width:100%;background:#0b0a0d;color:#fff;border:1px solid #3b323c;border-radius:10px;padding:10px;outline:none;font-size:15px}.input:focus{border-color:var(--a)}.page{display:none}.page.active{display:block}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{padding:14px;background:#111015;border:1px solid var(--l);border-radius:14px}.kpi b{display:block;font-size:23px;margin-top:6px}.search{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.search .input:first-child{flex:1;min-width:180px}.theme{position:fixed;left:20px;top:65px;background:#110e13;border:1px solid #75415b;border-radius:16px;padding:14px;z-index:80;display:none}.theme.show{display:block}.sw{width:31px;height:31px;border-radius:50%;border:2px solid #fff8;margin:4px}.mobile{display:none}.toast{position:fixed;bottom:20px;left:20px;background:#171118;border:1px solid #75415b;padding:12px 16px;border-radius:12px;z-index:200;display:none;max-width:90vw}.toast.show{display:block}.overlay{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:center;justify-content:center;padding:10px}.overlay.show{display:flex}.modal{width:min(760px,100%);max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#110e13;border:1px solid #75415b;border-radius:20px;padding:16px;color:#fff}
+.main{margin-right:255px;padding:18px 20px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:27px;font-weight:900}.brand b{color:var(--a)}.actions{display:flex;gap:7px}.btn{border:1px solid #4a3541;background:#151116;color:#fff;border-radius:11px;padding:9px 13px}.primary{border:0;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 20px #ec258d33}
+.hero{margin-top:14px;border:1px solid #6d3a50;border-radius:22px;min-height:142px;padding:25px 30px;background:linear-gradient(100deg,#100b11ee,#251021d9),url("logo.jpg") center/cover}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#e9cad9}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.stat{padding:14px;border:1px solid var(--l);border-radius:17px;background:linear-gradient(145deg,#17131a,#0d0c10)}.stat b{display:block;font-size:27px;margin:7px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}.card{background:linear-gradient(145deg,#151117,#0b0a0d);border:1px solid var(--l);border-radius:18px;padding:15px;margin-bottom:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.head h2{margin:0;font-size:19px;color:#ff86bd}.wrap{overflow:auto}table{width:100%;min-width:760px;border-collapse:collapse}th,td{padding:10px 7px;border-bottom:1px solid #29242b;text-align:right;font-size:13px}.status{padding:5px 9px;border-radius:99px;font-size:11px}.confirmed{background:#075c2e;color:#86ffb2}.waiting{background:#64420d;color:#ffd36d}.attended{background:#123f80;color:#9dc8ff}.cancelled{background:#64152b;color:#ff9ab7}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calendar div{text-align:center;padding:8px 2px;color:#aaa;border-radius:8px;font-size:12px}.calendar .h{color:#ff87bc}.calendar .today{background:var(--a);color:#fff}.calendar .has{outline:1px solid #654257}.rem{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;border-bottom:1px solid #29242b}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.service{background:#111015;border:1px solid #46323d;border-radius:15px;padding:16px 7px;text-align:center}.service i{font-style:normal;font-size:29px}.service b{display:block;margin-top:6px}.service small{color:#aaa}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:#c6bdc5}.full{grid-column:1/-1}.input{width:100%;background:#0b0a0d;color:#fff;border:1px solid #3b323c;border-radius:10px;padding:10px;outline:none}.input:focus{border-color:var(--a)}.page{display:none}.page.active{display:block}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{padding:14px;background:#111015;border:1px solid var(--l);border-radius:14px}.kpi b{display:block;font-size:23px;margin-top:6px}.search{display:flex;gap:8px;margin-bottom:12px}.search .input:first-child{flex:1}.theme{position:fixed;left:20px;top:65px;background:#110e13;border:1px solid #75415b;border-radius:16px;padding:14px;z-index:80;display:none}.theme.show{display:block}.sw{width:31px;height:31px;border-radius:50%;border:2px solid #fff8;margin:4px}.mobile{display:none}.toast{position:fixed;bottom:20px;left:20px;background:#171118;border:1px solid #75415b;padding:12px 16px;border-radius:12px;z-index:200;display:none}.toast.show{display:block}.overlay{position:fixed;inset:0;background:#000b;z-index:100;display:none;align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.modal{width:min(760px,100%);max-height:94vh;overflow:auto;background:#110e13;border:1px solid #75415b;border-radius:20px;padding:18px;color:#fff}
 .summary-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.summary-item{background:#18131d;border:1px solid #44314a;border-radius:12px;padding:10px;text-align:center}.summary-item b{display:block;font-size:18px;margin-top:4px}.session-card{background:#16121b;border:1px solid #3c2c42;border-radius:14px;padding:12px;margin-bottom:10px}.session-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.badge-num{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:bold}.session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:#ddd}.session-grid div{background:#0d0b10;padding:8px;border-radius:9px;border:1px solid #292230}
 @media(max-width:1100px){.side{width:220px}.main{margin-right:220px}.stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
-@media(max-width:720px){
-  .side{display:none}
-  .main{margin:0;padding:10px 10px 92px}
-  .top{gap:8px}
-  .brand{font-size:18px;line-height:1.2}
-  .actions{width:100%;justify-content:flex-start}
-  .actions .btn{padding:7px 10px;font-size:12px;min-height:34px}
-  .hero{padding:16px;border-radius:16px;min-height:auto}
-  .hero h1{font-size:20px}
-  .hero p{font-size:13px}
-  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
-  .stat{padding:10px;border-radius:14px}
-  .stat b{font-size:20px;margin:4px 0}
-  .services{grid-template-columns:repeat(2,1fr);gap:8px}
-  .service{padding:12px 6px}
-  .form,.summary-box,.session-grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
-  .kpi b{font-size:19px}
-  table{min-width:560px}
-  th,td{padding:9px 6px;font-size:12px}
-  .modal{padding:12px;border-radius:16px;max-height:88vh}
-  .mobile{position:fixed;display:flex;bottom:0;right:0;left:0;height:68px;padding-bottom:env(safe-area-inset-bottom);background:#100c11fa;border-top:1px solid #4b3040;z-index:70;justify-content:space-around;align-items:center}
-  .mobile button{background:none;border:0;color:#ccc;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;padding:4px 0}
-  .mobile .add{width:50px;height:50px;margin-top:-22px;border-radius:50%;background:linear-gradient(145deg,var(--a),var(--b));color:#fff;font-size:24px;box-shadow:0 6px 16px rgba(0,0,0,0.5)}
-  .theme{left:10px;right:10px;top:auto;bottom:80px}
-  .toast{bottom:80px;left:10px;right:10px;text-align:center}
-}
+@media(max-width:720px){.side{display:none}.main{margin:0;padding:10px 10px 82px}.brand{font-size:20px}.hero{padding:18px}.hero h1{font-size:21px}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:10px}.stat b{font-size:22px}.services{grid-template-columns:1fr 1fr}.form,.summary-box,.session-grid{grid-template-columns:1fr}.full{grid-column:auto}.kpis{grid-template-columns:1fr 1fr}.mobile{position:fixed;display:flex;bottom:0;right:0;left:0;height:68px;background:#100c11f7;border-top:1px solid #4b3040;z-index:70;justify-content:space-around;align-items:center}.mobile button{background:none;border:0;color:#aaa;font-size:11px}.mobile .add{width:52px;height:52px;margin-top:-23px;border-radius:50%;background:linear-gradient(145deg,var(--a),var(--b));color:#fff;font-size:25px}.theme{left:10px;right:10px;top:auto;bottom:78px}}
 </style>
 </head>
 <body>
 <div class="layout"><aside class="side"><div class="logo"><img src="logo.jpg"></div><div class="nav">
-<button class="active" data-go="home">⌂   الرئيسية</button><button data-go="booking">＋   إضافة حجز</button><button data-go="customers">♙   العملاء</button><button data-go="appointments">▣   المواعيد</button><button data-go="reminders">♧   التذكيرات</button><button data-go="services">✿   الخدمات</button><button data-go="reports">▥   التقارير</button><button data-go="settings">⚙   الإعدادات</button>
+<button class="active" data-go="home">⌂ &nbsp; الرئيسية</button><button data-go="booking">＋ &nbsp; إضافة حجز</button><button data-go="customers">♙ &nbsp; العملاء</button><button data-go="appointments">▣ &nbsp; المواعيد</button><button data-go="reminders">♧ &nbsp; التذكيرات</button><button data-go="services">✿ &nbsp; الخدمات</button><button data-go="reports">▥ &nbsp; التقارير</button><button data-go="settings">⚙ &nbsp; الإعدادات</button>
 </div><button class="logout" onclick="fetch('/api/logout',{method:'POST'}).then(()=>location.reload())">⇥ تسجيل خروج</button></aside>
 <main class="main"><div class="top"><div class="brand"><b>FATMA BAKR</b> GLOW SPA</div><div class="actions"><button class="btn" onclick="toggleTheme()">🎨 تغيير الألوان</button><button class="btn" onclick="notifyPermission()">🔔</button><button class="btn" onclick="exportData()">⬇ نسخة</button></div></div>
 
@@ -56,13 +29,13 @@
 
 <section id="booking" class="page"><div class="card"><div class="head"><h2>➕ حجز جديد</h2></div><form class="form" id="bookForm">
 <div class="field"><label>اسم العميلة *</label><input class="input" id="fName" required></div><div class="field"><label>رقم الموبايل *</label><input class="input" id="fPhone" required inputmode="tel"></div>
-<div class="field"><label>الخدمة</label><select class="input" id="fService"></select></div><div class="field"><label>السعر</label><input class="input" id="fPrice" type="number" min="0" inputmode="numeric"></div>
+<div class="field"><label>الخدمة</label><select class="input" id="fService"></select></div><div class="field"><label>السعر</label><input class="input" id="fPrice" type="number" min="0"></div>
 <div class="field"><label>التاريخ *</label><input class="input" id="fDate" type="date" required></div><div class="field"><label>الوقت *</label><input class="input" id="fTime" type="time" required></div>
 <div class="field"><label>الجلسة التالية</label><input class="input" id="fNext" type="date"></div><div class="field"><label>التذكير</label><select class="input" id="fDays"><option value="0">نفس اليوم</option><option value="1">قبل يوم</option><option value="3">قبل 3 أيام</option><option value="7" selected>قبل أسبوع</option><option value="14">قبل أسبوعين</option></select></div>
 <div class="field"><label>الحالة</label><select class="input" id="fStatus"><option>مؤكد</option><option>في الانتظار</option><option>حاضرت</option><option>ألغت</option></select></div><div class="field"><label>التذكير للعميلة</label><select class="input" id="fChannel"><option value="whatsapp">واتساب + إشعار</option><option value="notify">إشعار فقط</option><option value="manual">يدوي</option></select></div>
 <div class="field full"><label>ملاحظات</label><textarea class="input" id="fNotes" rows="4"></textarea></div><div class="full"><button class="btn primary">حفظ الحجز</button></div></form></div></section>
 
-<section id="appointments" class="page"><div class="card"><div class="head"><h2>📋 المواعيد</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;"><input id="aq" oninput="renderAppointments()" placeholder="🔍 اضغط هنا واكتب للبحث..." style="flex: 1; min-width: 180px; padding: 11px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 15px; background-color: #ffffff !important; color: #000000 !important; font-weight: bold; outline: none;"><select id="af" onchange="renderAppointments()" style="padding: 11px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 15px; background-color: #333 !important; color: #fff !important; outline: none; cursor: pointer;"><option value="">كل الحالات</option><option>مؤكد</option><option>في الانتظار</option><option>حضرت</option><option>ألغت</option></select><button type="button" onclick="let t=new Date(); t.setDate(t.getDate()+1); let d=t.toISOString().split('T')[0]; let names=S.appointments.filter(a=>a.date===d).map(a=>a.name); let rows=document.querySelectorAll('#appRows tr'); let count=0; rows.forEach(r=>{ let match=names.some(n=>r.innerHTML.includes(n)); r.style.display=match?'':'none'; if(match) count++; }); if(count===0) alert('لا توجد مواعيد مسجلة لغدٍ ⏰');" style="padding: 11px 16px; border-radius: 8px; border: none; background-color: #ffc107; color: #000; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">⏰ مواعيد بكرة</button><button type="button" onclick="try{let n=String.fromCharCode(10);let csv='التاريخ,الاسم,الخدمة,الوقت,السعر,الحالة'+n;document.querySelectorAll('#appRows tr').forEach(r=>{let c=r.querySelectorAll('td');if(c.length>1&&r.style.display!=='none')csv+=Array.from(c).slice(0,6).map(x=>x.innerText.replace(/,/g,' ')).join(',')+n;});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv);a.download='Spa_Report.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){alert('خطأ: '+e.message);}" style="padding: 11px 16px; border-radius: 8px; border: none; background-color: #28a745; color: white; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">📊 تقفيل لـ Excel</button></div><div class="wrap"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الخدمة</th><th>الوقت</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appRows"></tbody></table></div></div></section>
+<section id="appointments" class="page"><div class="card"><div class="head"><h2>📋 المواعيد</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;"><input id="aq" oninput="renderAppointments()" placeholder="🔍 اضغط هنا واكتب للبحث..." style="flex: 1; min-width: 200px; padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #ffffff !important; color: #000000 !important; font-weight: bold; outline: none;"><select id="af" onchange="renderAppointments()" style="padding: 12px; border-radius: 8px; border: 2px solid #ffb6c1; font-size: 16px; background-color: #333 !important; color: #fff !important; outline: none; cursor: pointer;"><option value="">كل الحالات</option><option>مؤكد</option><option>في الانتظار</option><option>حضرت</option><option>ألغت</option></select><button type="button" onclick="let t=new Date(); t.setDate(t.getDate()+1); let d=t.toISOString().split('T')[0]; let names=S.appointments.filter(a=>a.date===d).map(a=>a.name); let rows=document.querySelectorAll('#appRows tr'); let count=0; rows.forEach(r=>{ let match=names.some(n=>r.innerHTML.includes(n)); r.style.display=match?'':'none'; if(match) count++; }); if(count===0) alert('لا توجد مواعيد مسجلة لغدٍ ⏰');" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #ffc107; color: #000; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">⏰ مواعيد بكرة</button><button type="button" onclick="try{let n=String.fromCharCode(10);let csv='التاريخ,الاسم,الخدمة,الوقت,السعر,الحالة'+n;document.querySelectorAll('#appRows tr').forEach(r=>{let c=r.querySelectorAll('td');if(c.length>1&&r.style.display!=='none')csv+=Array.from(c).slice(0,6).map(x=>x.innerText.replace(/,/g,' ')).join(',')+n;});let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv);a.download='Spa_Report.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){alert('خطأ: '+e.message);}" style="padding: 12px 20px; border-radius: 8px; border: none; background-color: #28a745; color: white; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">📊 تقفيل لـ Excel</button></div><div class="wrap"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الخدمة</th><th>الوقت</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="appRows"></tbody></table></div></div></section>
 <section id="reminders" class="page"><div class="card"><div class="head"><h2>⏰ التذكيرات</h2></div><div class="wrap" id="allRem"></div></div></section>
 <section id="customers" class="page"><div class="card"><div class="head"><h2>👩‍🦰 العملاء</h2><button class="btn primary" onclick="go('booking')">+ حجز</button></div><div class="search"><input class="input" id="cq" oninput="renderCustomers()" placeholder="بحث بالاسم أو الهاتف"></div><div class="wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحجوزات</th><th>آخر زيارة</th><th>القادمة</th><th>إجراء</th></tr></thead><tbody id="customersRows"></tbody></table></div></div></section>
 
@@ -81,7 +54,7 @@
   <div class="modal">
     <div class="head">
       <h2 id="smTitle">📋 سجل جلسات العميلة</h2>
-      <button type="button" class="btn" onclick="closeSessionsModal()">✕ إغلاق</button>
+      <button class="btn" onclick="closeSessionsModal()">✕ إغلاق</button>
     </div>
 
     <div class="summary-box">
@@ -107,22 +80,22 @@
       </div>
       <div class="field">
         <label>إجمالي سعر الجلسة (جنيه)</label>
-        <input class="input" id="sPrice" type="number" min="0" step="any" inputmode="decimal" value="0" oninput="syncSessionRemaining()">
+        <input class="input" id="sPrice" type="number" min="0" step="any" value="0" oninput="syncSessionRemaining()">
       </div>
       <div class="field">
         <label>تم دفع مبلغ (جنيه)</label>
-        <input class="input" id="sPaid" type="number" min="0" step="any" inputmode="decimal" value="0" oninput="syncSessionRemaining()">
+        <input class="input" id="sPaid" type="number" min="0" step="any" value="0" oninput="syncSessionRemaining()">
       </div>
       <div class="field">
         <label>الباقي مبلغ (جنيه)</label>
-        <input class="input" id="sDue" type="number" min="0" step="any" inputmode="decimal" value="0">
+        <input class="input" id="sDue" type="number" min="0" step="any" value="0">
       </div>
       <div class="field full">
         <label>ملاحظات الجلسة</label>
         <input class="input" id="sNotes" placeholder="أي ملاحظات أو تفاصيل إضافية...">
       </div>
       <div class="full">
-        <button class="btn primary" type="submit" style="width:100%">💾 حفظ الجلسة في السجل</button>
+        <button class="btn primary" type="submit">💾 حفظ الجلسة في السجل</button>
       </div>
     </form>
 
@@ -156,24 +129,17 @@ aside, nav, .sidebar { background: rgba(0, 0, 0, 0.3) !important; backdrop-filte
     pointer-events: none !important;
 }
 
-@media(max-width:720px){
-  #spaLogoFixed { display: none !important; }
-  #topControlsContainer { margin: 10px 0 !important; gap: 10px !important; }
-}
-
 button[onclick*="theme"], .theme { display: none !important; }
 </style>
 
 <script>
 setInterval(() => {
     let mainDiv = document.querySelector('main');
-    if(window.innerWidth > 720 && !document.getElementById('spaLogoFixed')) {
+    if(!document.getElementById('spaLogoFixed')) {
         let logo = document.createElement('img');
         logo.id = 'spaLogoFixed';
         logo.src = 'https://raw.githubusercontent.com/ahmedzaki797979-netizen/fatma-bakr-glow-spa/main/assets/logo.jpg';
         document.documentElement.appendChild(logo);
-    } else if (window.innerWidth <= 720 && document.getElementById('spaLogoFixed')) {
-        document.getElementById('spaLogoFixed').remove();
     }
 
     if(mainDiv && !document.getElementById('topControlsContainer') && typeof S !== 'undefined') {
@@ -408,7 +374,7 @@ async function loadCloud(){
   }
 }
 
-const iso=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()),add=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},fmtOld=d=>new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m]));
+const iso=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()),add=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},fmtOld=d=>new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
 const fmt = s => { try { return fmtOld(s); } catch(e) { return s || '-'; } };
 
 async function save(){
